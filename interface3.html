@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Immeuble ASHRAE V5 — jumeau numérique 3D</title>
+<title>APP-MLPROJET</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
 :root{--fond:#eef1f6;--carte:#fff;--trait:#dde3ec;--texte:#14213a;--doux:#5d6b82;--accent:#1557c0;--alerte:#c62f35;--ok:#0b7a53}
@@ -244,9 +244,9 @@ new ResizeObserver(tracer).observe($("graphe"));
 
 /* ================= Scène 3D ================= */
 const boite=$("scene");
-const rendu=new THREE.WebGLRenderer({antialias:true});
-rendu.setPixelRatio(Math.min(devicePixelRatio,1.75));
-rendu.shadowMap.enabled=true;rendu.shadowMap.type=THREE.PCFSoftShadowMap;
+const rendu=new THREE.WebGLRenderer({antialias:false});
+rendu.setPixelRatio(1);
+rendu.shadowMap.enabled=false;rendu.shadowMap.type=THREE.PCFSoftShadowMap;
 rendu.toneMapping=THREE.ACESFilmicToneMapping;
 boite.prepend(rendu.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xcfd8e3,90,260);
